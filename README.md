@@ -6,11 +6,7 @@ An unofficial handheld port of [OpenTTD](https://www.openttd.org/) 0.4.8. Build 
 
 **Bring your own Windows copy of Transport Tycoon Deluxe.** The download omits all original TTD game files. The five graphics files below are required even for the title screen.
 
-[20261219-194939.jpg](https://postimg.cc/sG9HTR2P)
-
-[Flarbridge-Transport-10th-Apr-1950.jpg](https://postimg.cc/KKjhFtj7)
-
-[Flarbridge-Transport-2nd-Apr-1950.jpg](https://postimg.cc/2qyNmnyF)
+[![20261219-194939.jpg](https://i.postimg.cc/1XLx5mhd/20261219-194939.jpg)](https://postimg.cc/sG9HTR2P)
 
 ## Install
 
