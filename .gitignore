@@ -1,0 +1,17 @@
+/engine/
+/build/
+/run/
+/dist/
+/savegame/
+*.log
+*.[Ee][Xx][Ee]
+*.[Ss][Aa][Vv]
+*.[Gg][Rr][Ff]
+*.[Cc][Aa][Tt]
+*.[Ll][Nn][Gg]
+*.[Ii][Mm][Gg]
+*.[Rr][Oo][Mm]
+*.[Zz][Ii][Pp]
+*.[Dd][Aa][Tt]
+HPC09.TXT
+__pycache__/
