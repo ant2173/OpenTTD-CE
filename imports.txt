@@ -2,3 +2,4 @@ MessageBoxW ExitThread GetTickCount Sleep CreateFileW ReadFile WriteFile CloseHa
 GetDC ReleaseDC CreateCompatibleDC CreateDIBSection SelectObject DeleteObject DeleteDC BitBlt GetDeviceCaps GetAsyncKeyState RegisterClassW CreateWindowExW ShowWindow UpdateWindow DestroyWindow DefWindowProcW PeekMessageW TranslateMessage DispatchMessageW GetForegroundWindow ClientToScreen SetKMode
 FindFirstFileW FindNextFileW FindClose
 GetModuleFileNameW CreateDirectoryW
+sndPlaySoundW

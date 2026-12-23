@@ -31,6 +31,7 @@ extern void ShowGameOptions(void);
 int hp_video_start(void){return 1;}
 extern void hp_pointer_event(unsigned,int,int);
 unsigned hp_video_poll(void){
+    if(getenv("HP_ZOOM")&&host_frames==14){extern void hp_zoom_test(void);hp_zoom_test();}
     if(getenv("HP_IMPORT")&&host_frames==10)hp_host_import(getenv("HP_IMPORT"));
     if(getenv("HP_WORLD")&&host_frames==10)hp_host_world((unsigned)atoi(getenv("HP_WORLD")));
     if(getenv("HP_ROUNDTRIP")&&host_frames==20)hp_host_check();
@@ -95,3 +96,4 @@ void hp_video_frame(const unsigned char*src,const unsigned char*pal){
     }
 }
 void hp_video_stop(void){}
+void hp_status(const char*s,unsigned n){(void)s;(void)n;}

@@ -92,7 +92,11 @@ static void snapshot(void){
 }
 int run_sim(void){
     char path[260];
-    trace("hpc_openttd Stage09 interactive engine / opaque buildings / direct VRAM");
+    trace("hpc_openttd Stage10 interactive engine / opaque buildings / direct VRAM");
+    extern int hp_video_start(void);
+    extern void hp_status(const char*,unsigned);
+    if(!hp_video_start())fatal("Video initialization failed");
+    hp_status("STARTING OPENTTD",1);
     platform_paths();
     _game_mode=GM_MENU;
     _switch_mode=SM_NONE;
@@ -104,7 +108,7 @@ int run_sim(void){
     _opt_newgame.autosave=0;_patches.autosave_on_exit=false;
     msf.effect_vol=0;msf.music_vol=0;msf.playing=false;
     if(_opt_newgame.diff_level==9)SetDifficultyLevel(0,&_opt_newgame);
-    trace("Language");
+    hp_status("LANGUAGE",2); trace("Language");
     InitializeLanguagePacks();
     trace("Airport and AI");
     InitializeAirports();AI_Initialize();
@@ -115,15 +119,15 @@ int run_sim(void){
     _sound_driver=(HalSoundDriver*)&_null_sound_driver;
     _music_driver=(HalMusicDriver*)&_null_music_driver;
     _video_driver->start(NULL);_sound_driver->start(NULL);_music_driver->start(NULL);
-    trace("Load sprite indices");
+    hp_status("LOAD SPRITE INDICES",3); trace("Load sprite indices");
     _use_dos_palette=false;
     GfxLoadSprites();
-    trace("Load font widths");
+    hp_status("LOAD FONT WIDTHS",4); trace("Load font widths");
     LoadStringWidthTable();InitializeGUI();
-    trace("Initialize engine");
+    hp_status("INITIALIZE ENGINE",5); trace("Initialize engine");
     GenerateWorld(GW_EMPTY,64,64);
     sprintf(path,"%sTITLE.DAT",_path.data_dir);
-    trace("Load original title save");
+    hp_status("LOAD ORIGINAL TITLE SAVE",6); trace("Load original title save");
     unsigned long t=clock_ms();
     if(SaveOrLoad(path,SL_LOAD)!=SL_OK)fatal("Title load failed (no fallback)");
     hp_title_read_report();

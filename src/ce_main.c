@@ -21,9 +21,9 @@ static char logtext[16384];
 static W wide[320];
 static unsigned pos;
 static void append(const char*s){while(*s&&pos+1<sizeof(logtext))logtext[pos++]=*s++;logtext[pos]=0;}
-static void show(const char*s){unsigned i=0;while(s[i]&&i<319){wide[i]=(unsigned char)s[i];i++;}wide[i]=0;MessageBoxW(0,wide,WS("hpc_openttd 09"),0);}
+static void show(const char*s){unsigned i=0;while(s[i]&&i<319){wide[i]=(unsigned char)s[i];i++;}wide[i]=0;MessageBoxW(0,wide,WS("hpc_openttd 10"),0);}
 static void flush_log(void){
-    W path[260];if(!hp_wide("HPC09.TXT",path))return;
+    W path[260];if(!hp_wide("HPC10.TXT",path))return;
     H h=CreateFileW(path,0x40000000,0,0,2,0x80,0);
     if(h!=(H)-1&&h){D n=0;WriteFile(h,logtext,pos,&n,0);CloseHandle(h);}
 }
@@ -34,7 +34,7 @@ void CSleep(int ms){if(ms>0)Sleep((D)ms);}
 void runtime_print(const char*s){append(s);}
 void trace(const char*s){append(s);append("\r\n");}
 void record(const char*s,unsigned v){char b[128];snprintf(b,sizeof b,"%s: %u\r\n",s,v);append(b);}
-void fatal(const char*s){append("FAIL: ");append(s);append("\r\n");flush_log();show(s);ExitThread(1);}
+void fatal(const char*s){extern void hp_audio_stop(void);hp_audio_stop();append("FAIL: ");append(s);append("\r\n");flush_log();show(s);ExitThread(1);}
 void ce_assert(const char*s,const char*f,int line){char b[300];snprintf(b,sizeof b,"Assert %s:%d: %s",f,line,s);fatal(b);}
 void abort(void){fatal("abort");}
 void exit(int status){record("Exit code",(unsigned)status);flush_log();ExitThread((D)status);}

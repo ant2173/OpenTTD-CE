@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "openttd.h"
+#include "sound.h"
 #include "variables.h"
 #include "functions.h"
 #include "gfx.h"
@@ -106,7 +107,7 @@ int run_render(void){
 
     memset(pixels,0,sizeof pixels);MarkWholeScreenDirty();paint();
     record("Heap peak bytes",heap_report());trace("First original UI frame rendered");
-    if(!hp_video_start())fatal("Video initialization failed");
+
     hp_video_frame(pixels,(const byte*)_cur_palette);trace("First frame presented");
     unsigned prev_keys=0,full=0;
     unsigned due=(unsigned)clock_ms();
@@ -124,6 +125,12 @@ int run_render(void){
         int editing=hp_edit_active();
         process_events();
         if(editing||hp_edit_active()){trigger&=K_ESC; k&=K_ESC;}
+#ifndef HP_HOST_TEST
+        if(k&4096){
+            extern int hp_audio_toggle(void);
+            msf.effect_vol=hp_audio_toggle()?100:0;
+        }
+#endif
         if(trigger&K_ESC){if(!hp_close_top())break;MarkWholeScreenDirty();}
         if(trigger&K_MENU && _game_mode==GM_MENU){
             hp_menu_visible^=1;
@@ -142,7 +149,7 @@ int run_render(void){
             if(w&&w->viewport){WP(w,vp_d).scrollpos_x+=(((k&K_RIGHT)!=0)-((k&K_LEFT)!=0))*16;WP(w,vp_d).scrollpos_y+=(((k&K_DOWN)!=0)-((k&K_UP)!=0))*16;}
         }
         unsigned mode_before=_game_mode;
-        if(_switch_mode==SM_NEWGAME||_switch_mode==SM_EDITOR){trace("Generating new world");_cursor.visible=false;}
+        if(_switch_mode==SM_NEWGAME||_switch_mode==SM_EDITOR){extern void hp_status(const char*,unsigned);hp_status("GENERATING WORLD",1);trace("Generating new world");_cursor.visible=false;}
         for(unsigned i=0;i<batch&&!_exit_game;i++){
             GameLoop();due+=30;
             _cursor.delta.x=_cursor.delta.y=0;
@@ -169,6 +176,7 @@ int run_render(void){
 #include "saveload.h"
 #include "player.h"
 extern const char*data_path(void);
+void hp_zoom_test(void){Window*w=FindWindowById(WC_MAIN_WINDOW,0);ViewPort*v=w->viewport;v->zoom=2;v->virtual_width=v->width*4;v->virtual_height=v->height*4;_display_opt&=~DO_FULL_DETAIL;MarkWholeScreenDirty();trace("Zoom 2 low detail");}
 void hp_host_company(void){GetPlayer(0)->name_1=AllocateName("New Frenhill Transport",0);}
 void hp_host_world(unsigned side){
     _patches.map_x=_patches.map_y=side;_switch_mode=SM_NEWGAME;

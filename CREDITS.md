@@ -1,6 +1,6 @@
 # Credits and distribution notices
 
-OpenTTD-CE v0.1.0 (hpc_openttd Stage09 Hybrid), modified for HP 620LX on 2026-12-21.
+OpenTTD-CE v0.2.0-beta1 (hpc_openttd Stage10), modified for HP 620LX and Jornada 680 on 2026-12-23.
 
 ## Original game and engine
 
@@ -19,7 +19,7 @@ OpenTTD-CE v0.1.0 (hpc_openttd Stage09 Hybrid), modified for HP 620LX on 2026-12
 
 ## License
 
-OpenTTD and this modified port are distributed under the GNU General Public License version 2, without warranty. See COPYING in the source or COPYING.TXT in the device package. Individual upstream notices remain in force. The port changes cover Windows CE startup, runtime, input, video, user interface, file handling and build tools. The corresponding source is OpenTTD-CE-v0.1.0-source.zip alongside the device ZIP in the same GitHub release. Keep both available together when mirroring.
+OpenTTD and this modified port are distributed under the GNU General Public License version 2, without warranty. See COPYING in the source or COPYING.TXT in the device package. Individual upstream notices remain in force. The port changes cover Windows CE startup, runtime, input, video, user interface, file handling and build tools. The corresponding source is OpenTTD-CE-v0.2.0-beta1-source.zip alongside the device ZIP in the same GitHub release. Keep both available together when mirroring.
 
 The code license grants no rights to commercial TTD assets or Windows CE ROMs. This independent port is unaffiliated with the original publishers and is not an official OpenTTD release.
 

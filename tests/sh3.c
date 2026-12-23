@@ -2,7 +2,13 @@
 extern unsigned hp_tile32x8(volatile unsigned char*,const unsigned char*,const unsigned*);
 static unsigned char s[5120] __attribute__((aligned(8))),d[5120] __attribute__((aligned(8)));
 static unsigned lut[256];
+extern unsigned hp_tile565(volatile unsigned char*,const unsigned char*,const unsigned*);
+static unsigned short out16[5120] __attribute__((aligned(8)));
 int main(void){
+ for(unsigned i=0;i<256;i++)lut[i]=(i*253u)|((i>=217&&i<=244)?0x80000000u:0);
+ for(unsigned i=0;i<5120;i++){s[i]=i%640+i/640*32;out16[i]=77;}
+ if(!(hp_tile565((unsigned char*)out16,s,lut)>>31))return 6;
+ for(unsigned i=0;i<5120;i++)if(out16[i]!=(i%640<32?s[i]*253u:77))return 7;
  for(unsigned i=0;i<256;i++)lut[i]=(255-i)|((i>=217&&i<=244)?0x80000000u:0);
  for(unsigned t=0;t<3;t++){
   for(unsigned i=0;i<5120;i++){d[i]=77;s[i]=t==0?((i%640)+(i/640)*32):t==1?255:217;}

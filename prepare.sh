@@ -29,5 +29,5 @@ with tarfile.open('openttd-0.4.8-source.tar.gz') as tar:
             p = pathlib.Path('engine') / m.name.split('/',1)[1]
             if p.is_file() and p.read_bytes()!=tar.extractfile(m).read():
                 with p.open('ab') as f:
-                    f.write(b'\n/* Modified for the HP 620LX port, Stage09 distribution, 2026-12-21. See patch_upstream.py and generated/. */\n')
+                    f.write(b'\n/* Modified for the HP 620LX port, Stage10 distribution, 2026-12-23. See patch_upstream.py and generated/. */\n')
 PY

@@ -23,4 +23,5 @@
 #define MDR 0x6a
 extern int SetKMode(int);
 static inline int hp_layout(void){return (LCDREG(BAR)&0x3fff)==0 && (LCDREG(LOR)&0x7ff)==640 && (LCDREG(LDR3)&15)==4 && (LCDREG(VLINES)&0x3ff)==239;}
+static inline int hp_layout16(void){return (LCDREG(BAR)&0x3fff)==0 && (LCDREG(LOR)&0x7ff)==1280 && (LCDREG(LDR3)&15)==8 && (LCDREG(VLINES)&0x3ff)==239;}
 #endif

@@ -481,3 +481,34 @@ patch('misc_gui.c','/* In the editor set up the vehicle engines correctly (date 
             }
             _switch_mode = SM_SAVE;
             /* In the editor set up the vehicle engines correctly (date might have changed) */''')
+
+# Stage10. Independent of CE headers, with host stubs.
+patch('sound.c','if (volume == 0) return;', '''if (volume == 0) return;
+#ifndef HP_HOST_TEST
+    { extern void hp_effect(unsigned,unsigned); hp_effect(sound, volume); return; }
+#endif''')
+patch('viewport.c','if (ps2->unk16 & 1) continue;', '''if (ps2->unk16 & 1) continue;
+                /* Neither the overlap test nor the original swap rule can
+                   succeed beyond the far edge. Check both endpoints. */
+                if ((ps2->tile_x > ps->tile_right && ps2->tile_right >= ps->tile_right) ||
+                    (ps2->tile_y > ps->tile_bottom && ps2->tile_bottom >= ps->tile_bottom)) continue;''')
+patch('tree_cmd.c','#include "variables.h"','#include "variables.h"\n#include "gfx.h"')
+patch('tree_cmd.c','\tStartSpriteCombine();','''    /* Low detail at maximum zoom keeps a single representative tree. */
+    if (_cur_dpi->zoom == 2 && !(_display_opt & DO_FULL_DETAIL)) {
+        if (!(_display_opt & DO_TRANS_BUILDINGS) || !_patches.invisible_trees) {
+            uint32 image = s[0] + ((ti->map5 >> 6) ? 3 : GB(ti->map5,0,3));
+            if (_display_opt & DO_TRANS_BUILDINGS) MAKE_TRANSPARENT(image);
+            AddSortableSpriteToDraw(image,ti->x+d->x,ti->y+d->y,5,5,0x10,z);
+        }
+        return;
+    }
+    StartSpriteCombine();''')
+patch('saveload.c','hp_loading_title = mode == SL_LOAD && strcmp(base, "TITLE.DAT") == 0;', '''hp_loading_title = mode == SL_LOAD && strcmp(base, "TITLE.DAT") == 0;
+    extern void hp_status(const char*,unsigned);
+    if (!hp_loading_title) hp_status(mode == SL_SAVE ? "SAVING GAME" : "LOADING GAME",1);''')
+for needle,label,num in [('BeforeSaveGame();','WRITING GAME',3),('if (!HpVerifySave(filename))','VERIFYING SAVE',5),('SlLoadChunks();','READING WORLD',3),('if (!AfterLoadGame()) return SL_REINIT;','RESTORING GAME',5)]:
+    patch('saveload.c',needle,'if (!hp_loading_title) hp_status("%s",%d);\n        '%(label,num)+needle)
+patch('misc.c','void GenerateWorld(int mode, uint size_x, uint size_y)\n{','void GenerateWorld(int mode, uint size_x, uint size_y)\n{\n    extern void hp_status(const char*,unsigned);')
+for name,label,num in [('GenerateLandscape','TERRAIN',2),('GenerateTowns','TOWNS',3),('GenerateTrees','TREES',4),('GenerateIndustries','INDUSTRIES',5)]:
+    patch('misc.c','\t'+name+'();','\thp_status("'+label+'",'+str(num)+'); '+name+'();')
+patch('misc.c','for(i=0x500; i!=0; i--)','hp_status("FINALIZING WORLD",6);\n        for(i=0x500; i!=0; i--)')
