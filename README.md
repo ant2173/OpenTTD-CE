@@ -6,6 +6,16 @@ An unofficial handheld port of [OpenTTD](https://www.openttd.org/) 0.4.8. Build 
 
 **Bring your own Windows copy of Transport Tycoon Deluxe.** The download omits all original TTD game files. The five graphics files below are required even for the title screen.
 
+[![20261219-194939.jpg](https://i.postimg.cc/1XLx5mhd/20261219-194939.jpg)](https://postimg.cc/sG9HTR2P)
+
+## Gameplay video
+
+4 minutes of gameplay captured on a real HP 620LX.
+
+[![OpenTTD on HP 620LX](https://img.youtube.com/vi/5nisPDsbuWQ/hqdefault.jpg)](https://www.youtube.com/watch?v=5nisPDsbuWQ)
+
+▶ [Watch on YouTube](https://www.youtube.com/watch?v=5nisPDsbuWQ)
+
 ## Install
 
 1. Download **OpenTTD-CE-v0.1.0-HP620LX-SH3.zip** from Releases. Extract it on your PC.
