@@ -1,0 +1,17 @@
+Pocket PC P02 / iPAQ H3660
+1. Hold the D-pad on the left. Confirm full screen, correct touch
+   alignment and no Start bar. Try Sound and the effects slider.
+2. Start a 64 x 64 game. Flip to page 2 of the setup window and
+   change terrain. Press New Game. Confirm the map appears.
+3. Scroll all four directions. Try center and the four app buttons,
+   one at a time. Note any key that launches a Windows application.
+4. Cycle all three toolbar pages using both arrows. Try railway
+   construction and zoom. Tap the sun near the cash balance and
+   compare all three brightness settings. On the save screen tap
+   KB, change a name, hide the keyboard and save. Reload the save.
+5. Tap Log on the third page or Mark log at the title. Note the
+   number shown. Quit and check that the Start bar returns.
+6. Share the corresponding logs/PPC0000.LOG file (number varies)
+   with the last action, model and OS. Each launch gets a new log.
+   A partial log from a freeze is useful. Review before posting.
+   Do not send original game files, SAMPLE.CAT or ROMs.

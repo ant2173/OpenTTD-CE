@@ -1,0 +1,86 @@
+name: Publish Pocket PC P02 prerelease
+on:
+  push:
+    branches: [pocketpc]
+    paths: ['.github/workflows/pocketpc-release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: pocketpc-p02-release
+
+jobs:
+  build:
+    if: github.repository == 'ant2173/OpenTTD-CE' && github.ref == 'refs/heads/pocketpc'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build with Zig 0.13.0
+        run: |
+          python3 -m venv "$RUNNER_TEMP/zig-env"
+          source "$RUNNER_TEMP/zig-env/bin/activate"
+          python -m pip install --only-binary=:all: ziglang==0.13.0
+          export ZIG="$(python -c 'import pathlib, ziglang; print(pathlib.Path(ziglang.__file__).parent / "zig")')"
+          export LC_ALL=C
+          bash ports/pocketpc/build.sh
+          python -m pip install --only-binary=:all: unicorn==2.1.4 pyelftools==0.32
+          (cd build/ppc.* && python memory_test.py && gcc -O3 -fno-strict-aliasing validate_video.c -o build/validate_video && build/validate_video)
+      - name: Check the tested EXE and every packaged file
+        run: |
+          python3 - <<'PY'
+          from hashlib import sha256
+          from zipfile import ZipFile
+          from pathlib import Path
+          expected = {
+              '': '1aecca979d29260bd2bb47d626e2e7e94bd25c2da633630f209f93235ebdfaeb',
+              '-source': '1ff71a42e0bc0756070ead7797bc13f4c61c41734497ef993533f401930ab569',
+          }
+          for suffix, digest in expected.items():
+              path = Path(f'dist/OpenTTD-CE-v0.3.0-alpha1-PocketPC-P02{suffix}.zip')
+              with ZipFile(path) as z:
+                  if not suffix:
+                      exe = z.read('OpenTTD-CE/OTTDP02.EXE')
+                      if sha256(exe).hexdigest() != '2dc224104adaad2375d875130e5e565031c5ce4649350d408403afb2110e70b8':
+                          raise SystemExit('EXE differs from the tested P02')
+                  h = sha256()
+                  for item in sorted(z.infolist(), key=lambda i: i.filename):
+                      h.update(item.filename.encode() + b'\0' + sha256(z.read(item)).digest())
+                  print(path, h.hexdigest())
+                  if h.hexdigest() != digest:
+                      raise SystemExit(f'Unexpected contents in {path}')
+          PY
+          cp docs/RELEASE-v0.3.0-alpha1-ppc-p02.md dist/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pocketpc-p02
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pocketpc-p02
+      - name: Publish both ZIPs as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=v0.3.0-alpha1-ppc-p02
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title 'OpenTTD-CE v0.3.0-alpha1 — Pocket PC P02 for iPAQ H3660' \
+            --notes-file RELEASE-v0.3.0-alpha1-ppc-p02.md \
+            OpenTTD-CE-v0.3.0-alpha1-PocketPC-P02{,-source}.zip
+          gh release view "$tag" --json url,isPrerelease,assets

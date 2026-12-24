@@ -1,11 +1,18 @@
 # OpenTTD-CE
 
-An unofficial port of OpenTTD 0.4.8 for Windows CE handhelds. Choose the download for your processor. Both builds require graphics from your own Windows edition of Transport Tycoon Deluxe.
+An unofficial port of OpenTTD 0.4.8 for Windows CE handhelds. Choose the download for your processor. All builds require graphics from your own Windows edition of Transport Tycoon Deluxe.
 
 | Device | Download | Run |
 | --- | --- | --- |
+| Compaq iPAQ H3660 | [Pocket PC v0.3.0-alpha1 · P02](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.3.0-alpha1-ppc-p02) | `OTTDP02.EXE` |
 | HP Jornada 720, Jornada 820, Sigmarion III | [ARM v0.3.0-alpha2 · A03](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.3.0-alpha2) | `OTTDARM.EXE` |
 | HP 620LX, Jornada 680 | [SH-3 v0.2.0 · Stage10](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.2.0) | `HPC10.EXE` |
+
+## Pocket PC branch
+
+P02 was tested on a Compaq iPAQ H3660 with Pocket PC 2000. Hold the D-pad on the left. Use the stylus to switch toolbar pages, adjust brightness or open the system keyboard.
+
+[Install and play](docs/RELEASE-v0.3.0-alpha1-ppc-p02.md) · [Build Pocket PC](ports/pocketpc/README.md) · [Other handhelds on main](https://github.com/ant2173/OpenTTD-CE/tree/main)
 
 ## ARM hardware testing
 
