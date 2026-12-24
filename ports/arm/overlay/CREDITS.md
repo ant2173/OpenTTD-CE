@@ -1,6 +1,6 @@
 # Credits and distribution notices
 
-OpenTTD-CE 0.3.0-alpha1 ARM build A02, modified on 2026-12-24 for Jornada 720, Jornada 820 and Sigmarion III. Based on the Stage10 SH-3 port. Additional ARM runtime support from Zig 0.13.0, see ZIG-LICENSE.TXT.
+OpenTTD-CE 0.3.0-alpha2 ARM build A03, modified on 2026-12-24 for Jornada 720, Jornada 820 and Sigmarion III. Based on the Stage10 SH-3 port. Additional ARM runtime support from Zig 0.13.0, see ZIG-LICENSE.TXT.
 
 ## Original game and engine
 
@@ -19,7 +19,7 @@ OpenTTD-CE 0.3.0-alpha1 ARM build A02, modified on 2026-12-24 for Jornada 720, J
 
 ## License
 
-OpenTTD and this modified port are distributed under the GNU General Public License version 2, without warranty. See COPYING in the source or COPYING.TXT in the device package. Individual upstream notices remain in force. The port changes cover Windows CE startup, runtime, input, video, user interface, file handling and build tools. The corresponding source is OpenTTD-CE-v0.3.0-alpha1-ARM-A02-source.zip alongside the device ZIP for this build. Keep both available together when mirroring.
+OpenTTD and this modified port are distributed under the GNU General Public License version 2, without warranty. See COPYING in the source or COPYING.TXT in the device package. Individual upstream notices remain in force. The port changes cover Windows CE startup, runtime, input, video, user interface, file handling and build tools. The corresponding source is OpenTTD-CE-v0.3.0-alpha2-ARM-A03-source.zip alongside the device ZIP for this build. Keep both available together when mirroring.
 
 The code license grants no rights to commercial TTD assets or Windows CE ROMs. This independent port is unaffiliated with the original publishers and is not an official OpenTTD release.
 

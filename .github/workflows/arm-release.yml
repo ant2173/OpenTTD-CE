@@ -1,14 +1,14 @@
-name: Publish ARM A02 prerelease
+name: Publish ARM A03 prerelease
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/arm-a02.yml']
+    paths: ['.github/workflows/arm-release.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency: arm-a02-release
+concurrency: arm-a03-release
 
 jobs:
   build:
@@ -27,6 +27,8 @@ jobs:
           export ZIG="$(python -c 'import pathlib, ziglang; print(pathlib.Path(ziglang.__file__).parent / "zig")')"
           export LC_ALL=C
           bash ports/arm/build.sh
+          python -m pip install --only-binary=:all: unicorn==2.1.4 pyelftools==0.32
+          (cd build/arm.* && python memory_test.py)
       - name: Check the tested EXE and every packaged file
         run: |
           python3 - <<'PY'
@@ -34,16 +36,16 @@ jobs:
           from zipfile import ZipFile
           from pathlib import Path
           expected = {
-              '': '9f87229ea12c21e0ef924b594414b1da3e18e962b9d366ad51eeb4956422a57d',
-              '-source': 'f2f259aa35d3cfab7b178ef5e39e13d5ce979ce04a1ff2a5f3820c45a7494fe1',
+              '': '5985ee678e37e4c2102390dcee82c1f66cb8f18abfb23bb0c94aeba86c24641c',
+              '-source': '6e15017fcdf72e8e6ffc5ede30810bf4525d1cb0c6d770deb5295eebb0c5d7cc',
           }
           for suffix, digest in expected.items():
-              path = Path(f'dist/OpenTTD-CE-v0.3.0-alpha1-ARM-A02{suffix}.zip')
+              path = Path(f'dist/OpenTTD-CE-v0.3.0-alpha2-ARM-A03{suffix}.zip')
               with ZipFile(path) as z:
                   if not suffix:
                       exe = z.read('OpenTTD-CE/OTTDARM.EXE')
-                      if sha256(exe).hexdigest() != '1d984e496068db4fa42d35bb7c0d56cfebbf99c07db27eb194784c7697a74d77':
-                          raise SystemExit('EXE differs from the tested A02')
+                      if sha256(exe).hexdigest() != 'e1ca1d583f49dcf5adc5622b417b4ab062ac35331f82d146ee53e0425a00b938':
+                          raise SystemExit('EXE differs from the tested A03')
                   h = sha256()
                   for item in sorted(z.infolist(), key=lambda i: i.filename):
                       h.update(item.filename.encode() + b'\0' + sha256(z.read(item)).digest())
@@ -51,10 +53,10 @@ jobs:
                   if h.hexdigest() != digest:
                       raise SystemExit(f'Unexpected contents in {path}')
           PY
-          cp docs/RELEASE-v0.3.0-alpha1.md dist/
+          cp docs/RELEASE-v0.3.0-alpha2.md dist/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: arm-a02
+          name: arm-a03
           path: dist/
           if-no-files-found: error
   publish:
@@ -66,19 +68,19 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: arm-a02
+          name: arm-a03
       - name: Publish both ZIPs as a prerelease
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=v0.3.0-alpha1
+          tag=v0.3.0-alpha2
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release already exists. Leaving it unchanged."
             exit 0
           fi
           gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title 'OpenTTD-CE v0.3.0-alpha1 — Universal ARM Edition' \
-            --notes-file RELEASE-v0.3.0-alpha1.md \
-            OpenTTD-CE-v0.3.0-alpha1-ARM-A02{,-source}.zip
+            --title 'OpenTTD-CE v0.3.0-alpha2 — ARM A03 hotfix' \
+            --notes-file RELEASE-v0.3.0-alpha2.md \
+            OpenTTD-CE-v0.3.0-alpha2-ARM-A03{,-source}.zip
           gh release view "$tag" --json url,isPrerelease,assets

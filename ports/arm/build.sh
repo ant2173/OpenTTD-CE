@@ -13,5 +13,5 @@ cp -R "$port/overlay/." "$stage/"
 cd "$stage"
 bash build_arm.sh
 python3 source_pack.py
-cp dist/OpenTTD-CE-v0.3.0-alpha1-ARM-A02{,-source}.zip "$root/dist/"
+cp dist/OpenTTD-CE-v0.3.0-alpha2-ARM-A03{,-source}.zip "$root/dist/"
 sha256sum OTTDARM.EXE

@@ -80,7 +80,7 @@ int hp_video_start(void){
  hp_w=GetSystemMetrics(0);hp_h=GetSystemMetrics(1);
  record("Screen width",hp_w);record("Screen height",hp_h);checkpoint("Create window");
  if(!((hp_w==640&&(hp_h==240||hp_h==480))||(hp_w==800&&hp_h==480)))return 0;
- WC wc={0,wndproc,0,0,hp_instance,0,0,0,0,S("OpenTTD_ARM_A02")};
+ WC wc={0,wndproc,0,0,hp_instance,0,0,0,0,S("OpenTTD_ARM_A03")};
  if(!RegisterClassW(&wc)){record("RegisterClass error",GetLastError());return 0;}
  win=CreateWindowExW(8,wc.name,S("OpenTTD ARM"),0x90000000u,0,0,hp_w,hp_h,0,0,hp_instance,0);
  if(!win){record("CreateWindow error",GetLastError());return 0;}

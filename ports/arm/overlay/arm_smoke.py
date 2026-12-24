@@ -88,7 +88,10 @@ def hook(u,addr,size,_):
    if phase in (7,9):seq.append((256,39,0))
    if phase==3:seq.append((256,76,0))
    if phase==4:seq.append((256,65,0))
-   if phase==5:u.mem_write(sym['_switch_mode'],bytes([1]))
+   # Exercise the real settings struct copy via both New Game buttons.
+   if phase in (1,5):
+    x,y=(w//2-100,h//2-71) if phase==1 else (w//2-60,h//2+73)
+    seq.extend([(0x201,1,(y<<16)|x),(0x202,0,(y<<16)|x)])
    if phase==8:
     u.emu_stop();return
    if phase>=11:seq.append((16,0,0))

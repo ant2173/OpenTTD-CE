@@ -6,7 +6,7 @@ title: "[ARM] Device model — result"
 
 **Device, Windows CE version and RAM (if known)**
 
-**Build** v0.3.0-alpha1 ARM A02
+**Build** v0.3.0-alpha2 ARM A03
 
 **What did you try?** Include map size and the last action before any problem.
 

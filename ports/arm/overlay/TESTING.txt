@@ -1,4 +1,4 @@
-OpenTTD CE 0.3.0-alpha1 ARM A02  |  Quick hardware test
+OpenTTD CE 0.3.0-alpha2 ARM A03  |  Quick hardware test
 
 1. Use a writable folder. Add the five Windows TTD GRFs listed in
    README.TXT next to OTTDARM.EXE. SAMPLE.CAT is optional.
@@ -29,7 +29,7 @@ If no log exists, send the exact loader message or a photo and note
 whether the folder is writable. Windows CE can reject the EXE before
 logging starts. Do not send GRFs, SAMPLE.CAT, ROMs or entire cards.
 
-A02 display speed comparison
+A03 display speed comparison
   Use a loaded game, normal speed and the same zoom throughout.
   On 720 or Sigmarion, press L and let the banner disappear. Scroll
   right for 5 seconds then left for 5 seconds. Repeat the pair.

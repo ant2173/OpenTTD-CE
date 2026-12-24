@@ -5,7 +5,7 @@ static char logtext[4096],logname[]="logs/ARM0000.LOG";
 static W wide[320],logpath[260];
 static D started,last_write;
 static unsigned pos,ready;
-static void show(const char*s){unsigned i=0;while(s[i]&&i<319){wide[i]=(unsigned char)s[i];i++;}wide[i]=0;MessageBoxW(0,wide,WS("OpenTTD CE ARM 0.3.0 alpha1"),0);}
+static void show(const char*s){unsigned i=0;while(s[i]&&i<319){wide[i]=(unsigned char)s[i];i++;}wide[i]=0;MessageBoxW(0,wide,WS("OpenTTD CE ARM 0.3.0 alpha2"),0);}
 static void flush_log(void){
  if(!ready||!pos)return;
  H h=CreateFileW(logpath,0x40000000,1,0,3,0x80,0);
@@ -44,7 +44,7 @@ static void startlog(void){
   D e=GetLastError();if(e!=80&&e!=183)break;
  }
  if(!ready){show("Cannot create logs/ARMxxxx.LOG. Use a writable folder. Continuing without a log.");return;}
- checkpoint("OpenTTD CE 0.3.0-alpha1 ARMv4 / build A02");
+ checkpoint("OpenTTD CE 0.3.0-alpha2 ARMv4 / build A03");
  H core=GetModuleHandleW(WS("coredll.dll"));
  int (*version)(D*)=GetProcAddressW(core,WS("GetVersionExW"));
  void (*sys)(D*)=GetProcAddressW(core,WS("GetSystemInfo"));

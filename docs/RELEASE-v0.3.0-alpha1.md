@@ -1,3 +1,5 @@
+> **Superseded by [A03](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.3.0-alpha2)** to fix an ARM freeze when starting a game or switching windows.
+
 **One Windows CE executable for the HP Jornada 720, HP Jornada 820 and NTT DoCoMo Sigmarion III.** We have tested A02 on a real Jornada 720. We especially need reports from the 820 and Sigmarion III, even if everything works or the game never opens.
 
 This preview of OpenTTD 0.4.8 includes sound effects, progress bars for loading, generating and saving games, and controls for moving windows that extend beyond the screen. HP 620LX and Jornada 680 owners should use the [SH-3 release](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.2.0).

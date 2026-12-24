@@ -81,3 +81,18 @@ arm_fill:
  bne 1b
  ldmia sp!,{r4-r8,pc}
 .size arm_fill,.-arm_fill
+
+/* Zig 0.13 weak ARMv4 wrapper can recurse forever for struct copies.
+   Use the port's alignment-safe memcpy with the same register arguments. */
+.text
+.align 2
+.global __aeabi_memcpy
+.global __aeabi_memcpy4
+.global __aeabi_memcpy8
+.type __aeabi_memcpy,%function
+.type __aeabi_memcpy4,%function
+.type __aeabi_memcpy8,%function
+__aeabi_memcpy:
+__aeabi_memcpy4:
+__aeabi_memcpy8:
+ b memcpy

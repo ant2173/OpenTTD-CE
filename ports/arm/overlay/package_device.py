@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
-out = root / 'dist' / 'OpenTTD-CE-v0.3.0-alpha1-ARM-A02.zip'
+out = root / 'dist' / 'OpenTTD-CE-v0.3.0-alpha2-ARM-A03.zip'
 out.parent.mkdir(exist_ok=True)
 files = {"ZIG-LICENSE.txt":"ZIG-LICENSE.TXT", "TESTING.txt":"TESTING.TXT", 'OTTDARM.EXE': 'OTTDARM.EXE', 'README.md': 'README.TXT',
          'COPYING': 'COPYING.TXT', 'CREDITS.md': 'CREDITS.TXT'}

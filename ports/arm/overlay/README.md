@@ -1,4 +1,4 @@
-# OpenTTD CE 0.3.0-alpha1 · ARM Universal · A02
+# OpenTTD CE 0.3.0-alpha2 · ARM Universal · A03
 
 This experimental port of OpenTTD 0.4.8 targets the HP Jornada 720 (640 x 240), HP Jornada 820 (640 x 480) and NTT DoCoMo Sigmarion III (800 x 480). All three use the same ARMv4 Windows CE executable. Tests used emulated CPUs with simulated Windows calls. Hardware reports are welcome. See TESTING.TXT.
 
@@ -6,7 +6,7 @@ This experimental port of OpenTTD 0.4.8 targets the HP Jornada 720 (640 x 240), 
 
 ## Install
 
-1. Download **OpenTTD-CE-v0.3.0-alpha1-ARM-A02.zip**. Extract it on your PC.
+1. Download **OpenTTD-CE-v0.3.0-alpha2-ARM-A03.zip**. Extract it on your PC.
 2. Copy these files from the Windows edition of Transport Tycoon Deluxe into the extracted folder, beside **OTTDARM.EXE**. Keep the supplied OpenTTD files in place.
 
    | Required file | Graphics |
@@ -65,7 +65,7 @@ See [build instructions](BUILD.md), [full credits](CREDITS.md) and [GNU GPL vers
 
 Thanks to Chris Sawyer, Simon Foster, John Broomhall and MicroProse for Transport Tycoon Deluxe, Ludvig Strigeus and the OpenTTD contributors, Josef Drexler and TTDPatch contributors, ant2173 for hardware work and testing, GWES Lab and CERF contributors, the Linux and NetBSD driver authors and GNU toolchain maintainers. This community port is independent of those projects and rights holders.
 
-## A02 performance log
+## A03 performance log
 
 The default target is one display opportunity per 30 ms simulation step. When late, the game groups up to four steps before drawing. It can skip unchanged screen output. The target is a ceiling. A slower device or a busy map may fall short.
 

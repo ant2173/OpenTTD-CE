@@ -4,14 +4,14 @@ An unofficial port of OpenTTD 0.4.8 for Windows CE handhelds. Choose the downloa
 
 | Device | Download | Run |
 | --- | --- | --- |
-| HP Jornada 720, Jornada 820, Sigmarion III | [ARM v0.3.0-alpha1 · A02](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.3.0-alpha1) | `OTTDARM.EXE` |
+| HP Jornada 720, Jornada 820, Sigmarion III | [ARM v0.3.0-alpha2 · A03](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.3.0-alpha2) | `OTTDARM.EXE` |
 | HP 620LX, Jornada 680 | [SH-3 v0.2.0 · Stage10](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.2.0) | `HPC10.EXE` |
 
 ## ARM hardware testing
 
-The same ARM executable runs on the Jornada 720 and targets the Jornada 820 and Sigmarion III. We need first reports from both of the latter devices. Start with a 64 × 64 map and leave GDI enabled. Press **L** to mark a problem, then attach the matching log to a report.
+**Upgrade A02 to A03** to fix a freeze when starting a game or switching between windows. Existing ARM users can replace just `OTTDARM.EXE`. The same executable targets all three ARM devices. Reports from real hardware are welcome. Start with a 64 × 64 map and leave GDI enabled. Press **L** to mark a problem, then attach the matching log to a report.
 
-[ARM installation and known issues](docs/RELEASE-v0.3.0-alpha1.md) · [Send an ARM report](https://github.com/ant2173/OpenTTD-CE/issues/new?template=arm-hardware.md) · [Build ARM](ports/arm/README.md) · [Build SH-3](BUILD.md)
+[ARM installation and known issues](docs/RELEASE-v0.3.0-alpha2.md) · [Send an ARM report](https://github.com/ant2173/OpenTTD-CE/issues/new?template=arm-hardware.md) · [Build ARM](ports/arm/README.md) · [Build SH-3](BUILD.md)
 
 [![20261219-194939.jpg](https://i.postimg.cc/1XLx5mhd/20261219-194939.jpg)](https://postimg.cc/sG9HTR2P)
 
