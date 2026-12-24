@@ -1,10 +1,17 @@
-# OpenTTD-CE for HP 620LX
+# OpenTTD-CE
 
-**v0.1.0 · Stage09 Hybrid · SH-3 · Windows CE 2.0**
+An unofficial port of OpenTTD 0.4.8 for Windows CE handhelds. Choose the download for your processor. Both builds require graphics from your own Windows edition of Transport Tycoon Deluxe.
 
-An unofficial handheld port of [OpenTTD](https://www.openttd.org/) 0.4.8. Build a transport network, set vehicle orders and compete with the classic AI on a 640 × 240 screen. The Stage09 executable was tested on a physical HP 620LX. Development also used [CERF](https://github.com/gweslab/cerf).
+| Device | Download | Run |
+| --- | --- | --- |
+| HP Jornada 720, Jornada 820, Sigmarion III | [ARM v0.3.0-alpha1 · A02](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.3.0-alpha1) | `OTTDARM.EXE` |
+| HP 620LX, Jornada 680 | [SH-3 v0.2.0 · Stage10](https://github.com/ant2173/OpenTTD-CE/releases/tag/v0.2.0) | `HPC10.EXE` |
 
-**Bring your own Windows copy of Transport Tycoon Deluxe.** The download omits all original TTD game files. The five graphics files below are required even for the title screen.
+## ARM hardware testing
+
+The same ARM executable runs on the Jornada 720 and targets the Jornada 820 and Sigmarion III. We need first reports from both of the latter devices. Start with a 64 × 64 map and leave GDI enabled. Press **L** to mark a problem, then attach the matching log to a report.
+
+[ARM installation and known issues](docs/RELEASE-v0.3.0-alpha1.md) · [Send an ARM report](https://github.com/ant2173/OpenTTD-CE/issues/new?template=arm-hardware.md) · [Build ARM](ports/arm/README.md) · [Build SH-3](BUILD.md)
 
 [![20261219-194939.jpg](https://i.postimg.cc/1XLx5mhd/20261219-194939.jpg)](https://postimg.cc/sG9HTR2P)
 
@@ -16,10 +23,18 @@ An unofficial handheld port of [OpenTTD](https://www.openttd.org/) 0.4.8. Build 
 
 ▶ [Watch on YouTube](https://www.youtube.com/watch?v=5nisPDsbuWQ)
 
+## SH-3 guide for HP 620LX and Jornada 680
+
+**v0.2.0-beta1 · Stage10 · SH-3 · Windows CE 2.0**
+
+An unofficial handheld port of [OpenTTD](https://www.openttd.org/) 0.4.8. Build a transport network, set vehicle orders and compete with the classic AI on a 640 × 240 screen. Stage10 is a hardware-test beta. Its predecessor ran on a physical HP 620LX. Jornada 680 support is experimental. Development also used [CERF](https://github.com/gweslab/cerf).
+
+**Bring your own Windows copy of Transport Tycoon Deluxe.** The download omits all original TTD game files. The five graphics files below are required even for the title screen.
+
 ## Install
 
-1. Download **OpenTTD-CE-v0.1.0-HP620LX-SH3.zip** from Releases. Extract it on your PC.
-2. Copy these files from the Windows edition of Transport Tycoon Deluxe into the extracted folder, beside **HPC09.EXE**. Keep the supplied OpenTTD files in place.
+1. Download **OpenTTD-CE-v0.2.0-beta1-SH3.zip**. Extract it on your PC.
+2. Copy these files from the Windows edition of Transport Tycoon Deluxe into the extracted folder, beside **HPC10.EXE**. Keep the supplied OpenTTD files in place.
 
    | Required file | Graphics |
    | --- | --- |
@@ -30,16 +45,19 @@ An unofficial handheld port of [OpenTTD](https://www.openttd.org/) 0.4.8. Build 
    | TRGTR.GRF | Toyland |
 
 3. Copy the complete folder to a writable location such as `\Storage Card\OpenTTD-CE\`. Keep the directory path including its final backslash within 187 UTF-16 code units. No installer or registry setup is needed.
-4. Close other applications and launch **HPC09.EXE**. For a first game choose Temperate, 64 × 64 and **New Game**. Set terrain, sea level, towns, industry and competitors. Press **New Game** again to generate the map.
+4. Close other applications and launch **HPC10.EXE**. For a first game choose Temperate, 64 × 64 and **New Game**. Set terrain, sea level, towns, industry and competitors. Press **New Game** again to generate the map.
 
-Keep the GRFs next to the executable, outside any data subfolder. Renaming DOS files will not convert them. OpenGFX is unsupported by this build. No SAMPLE.CAT or music files are needed.
+Keep the GRFs next to the executable, outside any data subfolder. Renaming DOS files will not convert them. OpenGFX is unsupported by this build. An optional Windows SAMPLE.CAT goes beside the EXE. Music is unavailable.
 
 ## Hardware and limits
 
-- **HP 620LX only.** Windows CE 2.0, Hitachi SH7709, HD64461, 640 × 240 with an 8-bit framebuffer. The program probes device-specific addresses with elevated privileges at startup. Other models may crash before the video fallback is available. Back up the device first.
+- **Back up your work.** Target hardware is HP 620LX (8-bit) or HP Jornada 680 (experimental 16-bit), 640 × 240 with Hitachi HD64461. Hardware access uses privileged register reads. Other devices may crash. Keep HPC09.EXE for rollback.
+- On the 620LX automatic direct mode is unchanged. On a 16-bit display, start in GDI and press **V** on the Jornada 680 to try RGB565. Wait for DIRECT VRAM or GDI ONLY. V switches back to GDI. A failed probe never enables direct writes. Partial GDI converts changed tiles and copies their bounding rectangle.
+- **A** toggles effects outside text fields. Sound starts off. SOUND ON uses SAMPLE.CAT, SYNTH SOUND uses simple original sounds for selected events. One asynchronous mono channel, 11025 Hz. Busy sounds suppress new ones. Long samples are limited to about 4.46 seconds. AUDIO ERROR indicates playback failed.
+- Progress bars show stages, not elapsed percentages. They appear after Windows loads the program. Quick arrow taps are latched between frames. At maximum zoom use **D** to reduce tree density to one tree per wooded tile. This affects drawing only.
 - Use **64 × 64** or **128 × 128** for ordinary play. Each dimension accepts 64, 128 or 256. A 256 × 256 world, large fleets, several rivals and multiple live vehicle windows can cause slowdowns. Start with one rival and close tracking windows when busy. The private game heap is 3 MiB. The executable, OS and other allocations need additional memory.
-- English only. Single-player with classic computer opponents. No sound effects, music, networking or multiplayer. No support promised for external NewGRF sets or modern OpenTTD features.
-- Direct video uses [HP 620LX VRAM Lab](https://github.com/ant2173/hp620lx-vram-lab) work. Stage09 combines SH-3 conversion of changed 32 × 8 regions with aligned C memory routines and handles palette changes. GDI is a slower fallback.
+- English only. Single-player with classic computer opponents. No music, networking or multiplayer. No support promised for external NewGRF sets or modern OpenTTD features.
+- Direct video uses [HP 620LX VRAM Lab](https://github.com/ant2173/hp620lx-vram-lab) work. Stage10 combines SH-3 conversion of changed 32 × 8 regions with aligned C memory routines and handles palette changes. GDI is a slower fallback.
 - To try CERF, select the HP 620LX profile with your own compatible system ROM and copy the same prepared folder to a writable emulated storage card. Emulator speed may differ from the handheld. No ROM or card image is supplied.
 
 ## Controls
@@ -50,6 +68,7 @@ Keep the GRFs next to the executable, outside any data subfolder. Renaming DOS f
 | Arrow keys / Space | Scroll the map / pause or resume |
 | X / D | Toggle transparency / detail |
 | M / N | Return to title / start a new game from the title |
+| A | Enable or disable effects |
 | V | Select GDI manually or retry direct output from GDI |
 | F | Force full redraw if pixels look stale. Press again to restore partial updates. |
 | Esc | Close the front eligible window. **If none is available this can exit immediately.** |
@@ -64,7 +83,9 @@ Copy backed-up .SAV files directly into **savegame** while the game is closed. T
 
 ## Troubleshooting
 
-If startup fails, check all five names, ENGLISH.LNG, TITLE.DAT, the six supplied GRFs and write access. Check HPC09.TXT beside the EXE after normal exit or a handled error. Temporary direct-display failures trigger an automatic retry. If you manually selected GDI, use V to switch back.
+If startup fails, check all five names, ENGLISH.LNG, TITLE.DAT, the six supplied GRFs and write access. Check HPC10.TXT beside the EXE after normal exit or a handled error. Temporary direct-display failures trigger an automatic retry. If you manually selected GDI, use V to switch back.
+
+Video probe codes are 0 for success, 1 for unsupported mode or origin, 2 for controller layout or busy, 3 for a failed GDI probe or lost focus, and 4 for mismatched pixels. A default zero without a probe does not confirm direct mode. Check Direct frames and GDI frames.
 
 For bug reports include the build, hardware or emulator profile, map size, vehicle count, steps and relevant log lines. Redact private paths. Never attach proprietary game files, ROMs or a populated card image.
 

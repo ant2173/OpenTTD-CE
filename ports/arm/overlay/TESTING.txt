@@ -1,0 +1,40 @@
+OpenTTD CE 0.3.0-alpha1 ARM A02  |  Quick hardware test
+
+1. Use a writable folder. Add the five Windows TTD GRFs listed in
+   README.TXT next to OTTDARM.EXE. SAMPLE.CAT is optional.
+2. Launch. Check the progress bar and the title menu. Start a 64x64
+   game, scroll with arrows, open a window and try X for transparency.
+3. Press A once to enable effects and listen. Save to a fresh name,
+   then load that save. Leave any text fields before using hotkeys.
+4. Press L to mark the log. The screen shows e.g. ARM0003 for 3 seconds.
+   The corresponding file is logs\ARM0003.LOG.
+5. On a 16-bit display try V AFTER saving. GAPI needs a compatible
+   GX.DLL. GDI ONLY is a valid result. Press V again to leave GAPI.
+   On the 8-bit Jornada 820 use GDI. Try F if pixels remain stale.
+6. If the problem occurs again, press L if possible. Quit via the game
+   menu. Send ONE log for that run, even if it ends abruptly.
+   Each launch creates a fresh number in logs. If the game froze,
+   choose the log from the failed run, even if you restarted since.
+   Logs stay local. Review before sharing and archive old ones.
+
+Report
+  Model, OS and RAM
+  What you did just before the problem
+  What happened and what you expected
+  Last visible progress label or error message
+  Did A produce sound? Did V change the display or speed?
+  Attached log name
+
+If no log exists, send the exact loader message or a photo and note
+whether the folder is writable. Windows CE can reject the EXE before
+logging starts. Do not send GRFs, SAMPLE.CAT, ROMs or entire cards.
+
+A02 display speed comparison
+  Use a loaded game, normal speed and the same zoom throughout.
+  On 720 or Sigmarion, press L and let the banner disappear. Scroll
+  right for 5 seconds then left for 5 seconds. Repeat the pair.
+  Press V, wait until GAPI appears, and repeat the same route.
+  Press L to finish the interval and note the log number. If you see
+  GDI ONLY please report that. On 820 just use the first section.
+  Note stutter, responsiveness, broken colours or stale rectangles.
+  The game pauses its update loop when it loses focus.
